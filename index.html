@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#000000">
+<meta name="description" content="Seven interactive 404 experiences by MTSK Studio. Day 1 of 7: Acid.">
+<title>404 Reimagined | MTSK Studio</title>
+<style>
+:root{color-scheme:dark;--bg:#000000;--ink:#f1f3f6;--muted:#a0a8b5;--line:#ffffff18;font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);min-height:100svh}a{color:inherit;text-decoration:none}a:focus-visible{outline:2px solid #d5e7a1;outline-offset:5px;border-radius:4px}svg{display:block;flex:none}button,a{-webkit-tap-highlight-color:transparent}
+.shell{width:min(1240px,calc(100% - 64px));margin-inline:auto}
+.hero{padding:68px 0 44px;display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,330px);align-items:end;gap:28px}.eyebrow,.label{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;text-transform:uppercase;font-size:11px;letter-spacing:.15em;color:#a0a8b5}.eyebrow{display:flex;align-items:center;gap:10px}.eyebrow:before{content:"";width:7px;height:7px;border-radius:50%;background:#b0d786;box-shadow:0 0 12px #b0d78666}h1{font-size:clamp(46px,7.4vw,100px);line-height:.99;letter-spacing:-.075em;margin:20px 0 0;font-weight:700}h1 span{color:#8c94a0}.intro{margin:0;font-size:15px;line-height:1.75;color:var(--muted);max-width:30em}.section-head{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:13px;margin-bottom:20px;gap:12px}.section-head h2{font-size:14px;margin:0;font-weight:650}.section-head span{font-size:11px;color:var(--muted);font-family:ui-monospace,monospace}
+.gallery{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:18px;padding-bottom:70px}.card{grid-column:span 6;position:relative;display:flex;flex-direction:column;overflow:hidden;border:1px solid var(--line);border-radius:13px;background:#11141a;transition:border-color .2s,transform .2s}.card:hover{border-color:var(--accent);transform:translateY(-3px)}.preview{position:relative;overflow:hidden;aspect-ratio:1.68;background:#080b0e}.preview img{display:block;width:100%;height:100%;object-fit:cover;position:absolute;inset:0}.preview:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#0004,transparent 34%);pointer-events:none}.index{position:absolute;left:14px;top:14px;z-index:1;font:11px ui-monospace,monospace;letter-spacing:.08em;padding:6px 9px;border-radius:5px;background:#090b0ddd;color:#f2f4f8;border:1px solid #ffffff20}.body{padding:23px 25px;display:flex;flex-direction:column;flex:1;min-width:0}.type{font:10px ui-monospace,monospace;letter-spacing:.13em;color:var(--accent);text-transform:uppercase}.body h3{font-size:clamp(24px,3vw,32px);letter-spacing:-.045em;line-height:1.15;margin:11px 0 8px}.body p{color:var(--muted);font-size:14px;line-height:1.65;margin:0 0 22px;max-width:36em}.tags{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 24px}.tags span{font-size:11px;padding:5px 8px;border:1px solid var(--line);border-radius:4px;color:#c0c6cf}.open{display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--accent);font-size:13px;font-weight:650;margin-top:auto}.arrow{width:34px;height:34px;display:grid;place-items:center;border:1px solid var(--line);border-radius:50%;transition:background .18s,color .18s}.card:hover .arrow{background:var(--accent);color:#0a0c10}
+@media(max-width:760px){.shell{width:calc(100% - 36px)}.hero{grid-template-columns:1fr;gap:20px;padding:44px 0 30px}.intro{font-size:14px}.gallery{gap:14px;padding-bottom:42px}.card{grid-column:span 12;min-height:0}.body{padding:21px}.section-head{margin-bottom:14px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card,.arrow{transition:none}.card:hover{transform:none}}
+
+.hero{padding:58px 0 44px;position:relative;grid-template-columns:minmax(0,1fr) minmax(180px,330px);align-items:stretch}
+.hero-title{min-width:0}
+.hero h1{margin:22px 0 0;display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.hero h1 .reimagined{display:block;color:#8c94a0;font-size:clamp(46px,7.4vw,100px);line-height:1.04;letter-spacing:-.075em}
+#magnetic-404{display:block;position:relative;width:min(100%,430px);height:clamp(102px,13vw,176px);margin:0;padding:0;background:none;border:0;cursor:pointer;touch-action:manipulation;overflow:visible;text-align:left;color:#e2e7ef}
+#magnetic-404:focus-visible{outline:2px solid #aab8c7;outline-offset:5px;border-radius:6px}
+#magnetic-canvas{display:block;width:100%;height:100%;opacity:0;pointer-events:none}
+#magnetic-404.ready #magnetic-canvas{opacity:1}
+.magnetic-fallback{position:absolute;inset:0;display:flex;align-items:center;font-size:clamp(100px,14vw,180px);font-weight:850;line-height:1;letter-spacing:-.06em;color:#d4dbe4!important;text-shadow:0 2px #737e8d,0 4px #424851}
+#magnetic-404.ready .magnetic-fallback{visibility:hidden}
+.hero-side{display:flex;flex-direction:column;justify-content:space-between;align-items:flex-end;gap:24px;min-width:0}
+.github{display:grid;place-items:center;width:44px;height:44px;border:1px solid var(--line);border-radius:9px;color:var(--ink);transition:border-color .18s,background .18s}
+.github svg{width:23px;height:23px}
+.github:hover{border-color:#ffffff60;background:#ffffff0b}
+@media(max-width:760px){.hero{display:block;padding:38px 0 30px}.hero h1{margin-top:18px;gap:5px}.hero-title .eyebrow{padding-right:52px;font-size:10px;min-height:22px}.hero-side{display:block;margin-top:20px}.hero-side .github{position:absolute;right:0;top:30px;width:38px;height:38px}.github svg{width:21px;height:21px}#magnetic-404{width:min(100%,360px);height:clamp(94px,29vw,142px)}.hero h1 .reimagined{font-size:clamp(43px,10.5vw,74px)}}
+@media(max-width:350px){.hero h1 .reimagined{font-size:39px}}
+@media(prefers-reduced-motion:reduce){.github{transition:none}}
+
+</style>
+<!-- Prevent in-page zoom gestures from disrupting the interactive layout. Browser-level zoom and accessibility overrides remain available. -->
+<script>
+(() => {
+  "use strict";
+  const prevent = event => { if (event.cancelable) event.preventDefault(); };
+  window.addEventListener("wheel", event => {
+    if (event.ctrlKey || event.metaKey) prevent(event);
+  }, {capture:true, passive:false});
+  window.addEventListener("keydown", event => {
+    if (!(event.ctrlKey || event.metaKey) || event.altKey) return;
+    // Leave Ctrl/Cmd+0 available to restore the browser's default zoom.
+    if (["+", "=", "-", "_", "Add", "Subtract"].includes(event.key) ||
+        ["NumpadAdd", "NumpadSubtract", "Equal", "Minus"].includes(event.code))
+      prevent(event);
+  }, {capture:true});
+  // Safari's proprietary gesture events; normal single-finger input is unaffected.
+  for (const type of ["gesturestart", "gesturechange"])
+    window.addEventListener(type, prevent, {capture:true, passive:false});
+})();
+</script>
+</head>
+<body>
+
+<main class="shell"><section class="hero"><div class="hero-title"><div class="eyebrow">Interactive web experiments</div><h1><button id="magnetic-404" type="button" aria-label="404 — shatter and reassemble" title="Click to shatter and reassemble"><span class="magnetic-fallback" aria-hidden="true">404</span><canvas id="magnetic-canvas" aria-hidden="true"></canvas></button><span class="reimagined">Reimagined</span></h1></div><div class="hero-side"><a class="github" aria-label="View GitHub repository" title="GitHub repository" href="https://github.com/mtsk-studio/404"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-4.3 1.3-4.3-2.3-6-2.8m12 5v-3.4a3 3 0 0 0-.8-2.3c2.7-.3 5.5-1.3 5.5-6A4.7 4.7 0 0 0 18.4 6a4.3 4.3 0 0 0-.1-3.3S17.3 2.4 15 4a13 13 0 0 0-6 0C6.7 2.4 5.7 2.7 5.7 2.7A4.3 4.3 0 0 0 5.6 6a4.7 4.7 0 0 0-1.3 3.5c0 4.7 2.8 5.7 5.5 6A3 3 0 0 0 9 17.8V21"/></svg></a><p class="intro">Seven interactive 404 experiences. One new world every day. Day 1 of 7 is now live.</p></div></section>
+<section id="collection" aria-labelledby="collection-title"><div class="section-head"><h2 id="collection-title">The collection</h2><span>01 / 07 EXPERIENCES</span></div><div class="gallery">
+<a class="card" style="--accent:#c2e58b" href="404-acid.html"><div class="preview"><img src="assets/previews/acid.webp" alt="Acid 404 page screenshot" width="960" height="628" fetchpriority="high" decoding="async"><span class="index">01 / 07</span></div><div class="body"><div class="type">Corrosion</div><h3>Acid</h3><p>Corroded numerals chained together in reactive acid. Drag, lift and throw the digits into the liquid.</p><div class="tags"><span>3D</span><span>Physics</span><span>Interactive</span></div><div class="open">Explore experience <span class="arrow" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg></span></div></div></a>
+</div></section></main>
+
+<script>
+(()=>{
+"use strict";
+const el=document.getElementById("magnetic-404"),canvas=document.getElementById("magnetic-canvas");
+const ctx=canvas.getContext("2d",{alpha:true});
+if(!ctx||typeof Path2D==="undefined")return;
+const PI=Math.PI,TAU=PI*2,cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),mix=(a,b,t)=>a+(b-a)*t,smooth=t=>{t=cl(t);return t*t*(3-2*t)},out=t=>1-Math.pow(1-cl(t),3),rnd=(a,b)=>mix(a,b,Math.random());
+const P4=new Path2D("M 35 2 Q 39 0 48 0 L 54 0 Q 58 0 58 5 L 58 49 L 65 49 Q 69 49 69 53 L 69 62 Q 69 66 65 66 L 58 66 L 58 77 Q 58 82 53 82 L 42 82 Q 37 82 37 77 L 37 66 L 5 66 Q 0 66 0 61 L 0 52 Q 0 49 2 46 Z M 37 25 L 17 49 L 37 49 Z");
+const P0=new Path2D("M 35 -1 C 57 -1 69 14 69 41 C 69 69 57 83 35 83 C 12 83 1 68 1 41 C 1 14 13 -1 35 -1 Z M 35 17 C 25 17 21 26 21 41 C 21 56 25 65 35 65 C 45 65 49 56 49 41 C 49 26 45 17 35 17 Z");
+const shapes=[P4,P0,P4],offsets=[-78,0,78];
+function gradient(c,x,y,stops){let g=c.createLinearGradient(x,y,65,82);for(const [p,v] of stops)g.addColorStop(p,v);return g}
+function line(c,points,color,w){c.beginPath();c.moveTo(...points[0]);for(let i=1;i<points.length;i++)c.lineTo(...points[i]);c.strokeStyle=color;c.lineWidth=w;c.lineCap="round";c.lineJoin="round";c.stroke()}
+function ellipse(c,x,y,rx,ry,color){c.beginPath();c.ellipse(x,y,rx,ry,0,0,TAU);c.fillStyle=color;c.fill()}
+function metallic(c,path,t=0,theme=0){
+ const palettes=[
+ [[0,"#f9fcff"],[.20,"#8d99a8"],[.35,"#f3f6fa"],[.51,"#8b949e"],[.69,"#d9e1e8"],[1,"#69717b"]],
+ [[0,"#d9dfb0"],[.24,"#777e57"],[.45,"#b9bd9a"],[.72,"#53613a"],[1,"#273820"]],
+ [[0,"#fff9ec"],[.28,"#fbe1bf"],[.55,"#ffd2a0"],[.82,"#e7b289"],[1,"#ad6b49"]],
+ [[0,"#d9d5ff"],[.16,"#514a83"],[.35,"#131526"],[.65,"#292047"],[.85,"#7962b7"],[1,"#141222"]],
+ [[0,"#e4f7fc"],[.20,"#6b8792"],[.35,"#263943"],[.59,"#172730"],[.78,"#8aa5ad"],[1,"#26373f"]]
+ ];
+ const sides=["#424850","#27351c","#bb6245","#342957","#173640"],edges=["#e9edf3","#a9bd73","#fff2d6","#9a83f3","#86e8f4"];
+ // Layered extrusion and a reflective beveled face. The holes stay genuinely open.
+ c.save();
+ for(let i=6;i>0;i--){c.save();c.translate(i*.64,i*.88);c.fillStyle=sides[theme];c.fill(path,"evenodd");c.strokeStyle=sides[theme];c.lineWidth=.8;c.stroke(path);c.restore()}
+ c.fillStyle=gradient(c,0,0,palettes[theme]);c.fill(path,"evenodd");
+ c.save();c.clip(path,"evenodd");
+ if(theme===0){let g=c.createLinearGradient(0,0,70,30);g.addColorStop(0,"#fff0");g.addColorStop(.40,"#fff0");g.addColorStop(.49,"#ffffff55");g.addColorStop(.56,"#fff0");g.addColorStop(1,"#fff0");c.fillStyle=g;c.fillRect(-10,-10,90,100)}
+ if(theme===1){for(let k=0;k<39;k++){let x=(k*31.73)%69,y=(k*19.13+8)%82,r=1+(k%5)*.37;ellipse(c,x,y,r,r*.75,k%3?"#2a3a21aa":"#9a713d99");ellipse(c,x-.4,y+.65,r*.67,r*.20,"#cfdaa15c")}c.fillStyle="#6b9f2033";c.fillRect(0,54,70,30)}
+ if(theme===2){c.save();c.rotate(-.18);for(let i=-1;i<4;i++){c.fillStyle="#e17b50";c.fillRect(-15,i*31+3,110,14);c.fillStyle="#ffd2ad";c.fillRect(-15,i*31+3,110,1.6)}c.restore();let g=c.createLinearGradient(0,0,60,60);g.addColorStop(0,"#ffffffaa");g.addColorStop(.22,"#ffffff00");g.addColorStop(.8,"#ffffff00");g.addColorStop(1,"#ffffff55");c.fillStyle=g;c.fillRect(0,0,70,82)}
+ if(theme===3){let n=c.createRadialGradient(38,41,1,38,41,43);n.addColorStop(0,"#05030b");n.addColorStop(.55,"#392459");n.addColorStop(.85,"#7160b1");n.addColorStop(1,"#e8b9ff");c.fillStyle=n;c.fillRect(0,0,70,82);for(let k=0;k<46;k++){let x=(k*23.83)%70,y=(k*41.32)%83;ellipse(c,x,y,.45+(k%5)*.19,.45+(k%5)*.19,"rgba(228,221,255,"+(.25+.6*(.5+.5*Math.sin(t*2+k)))+")")}c.save();c.translate(35,41);c.rotate(-.45);c.strokeStyle="#d8c2fb99";c.lineWidth=1.7;c.beginPath();c.ellipse(0,0,53,14,0,0,TAU);c.stroke();c.restore()}
+ if(theme===4){for(let y=12;y<82;y+=13){line(c,[[0,y],[21,y],[27,y+5],[48,y+5],[55,y]],"#101a2299",2.4);line(c,[[0,y-1],[21,y-1],[27,y+4],[48,y+4]],"#79ebffb0",.8)}for(let y=8;y<80;y+=17)ellipse(c,49,y,1.7,1.7,"#8ff6ff")}
+ c.restore();
+ c.strokeStyle=edges[theme];c.lineWidth=1.35;c.stroke(path);
+ c.save();c.translate(.3,1.1);c.strokeStyle="#0005";c.lineWidth=.75;c.stroke(path);c.restore();c.restore();
+}
+const mask=document.createElement("canvas").getContext("2d"),shards=[];
+for(let n=0;n<3;n++)for(let y=2;y<82;y+=4.4)for(let x=2;x<69;x+=4.4){if(!mask.isPointInPath(shapes[n],x,y,"evenodd"))continue;shards.push({n,x:x-35+offsets[n],y:y-41,r:rnd(1.4,3.1),a:rnd(-PI,PI),rot:rnd(-8,8),sx:rnd(-1,1),sy:rnd(-1,1),delay:rnd(0,.60),bright:rnd(.5,1),shape:Math.random()})}
+
+const reduced=matchMedia("(prefers-reduced-motion: reduce)");
+const scene={ctx,w:0,h:0,dpr:1,cx:0,t:0,explode:false};
+let raf=0,last=0,running=false,visible=true,replays=0,frames=0;
+function scaleFor(s){return Math.min(s.h*.0108,s.w/251,1.95)}
+function drawAssembly(s){
+ const c=s.ctx,t=s.t,k=scaleFor(s,"assembly"),cx=s.cx,cy=s.h*.48,ex=s.explode,fly=ex?cl(t/.65):1,local=ex?Math.max(0,t-.65):t;
+ // Shards are spatially sampled from the actual glyph silhouette, not arbitrary dots.
+ let solid=smooth((local-1.75)/.65);
+ if(ex&&t<.65)solid=1-smooth(t/.25);
+ if(solid>0){c.save();c.globalAlpha=solid;c.translate(cx,cy);c.scale(k,k);for(let i=0;i<3;i++){c.save();c.translate(offsets[i]-35,-41);metallic(c,shapes[i]);c.restore()}c.restore()}
+ if(solid<.999){c.save();c.translate(cx,cy);c.scale(k,k);
+ for(const p of shards){let q=cl((local-p.delay)/1.55),ease=smooth(q),spread=ex&&t<.65?out(fly):1-ease;
+ let dx=p.sx*Math.min(s.w/k*.31,180)*spread,dy=p.sy*Math.min(s.h/k*.54,92)*spread;
+ let xx=p.x+dx,yy=p.y+dy,ang=p.a+p.rot*(1-ease)+(ex?fly*2:0);
+ let opacity=ex&&t<.65?smooth(t/.13):smooth((local-p.delay+.20)/.42)*(1-solid);
+ if(opacity<.01)continue;c.save();c.translate(xx,yy);c.rotate(ang);c.scale(1,.48+.52*Math.abs(Math.cos(ang)));c.globalAlpha=opacity;
+ const r=p.r,b=Math.floor(140+115*p.bright*(.65+.35*Math.abs(Math.cos(ang))));c.fillStyle="rgb("+b+","+Math.min(255,b+8)+","+Math.min(255,b+17)+")";
+ c.beginPath();c.moveTo(-r,-r*.65);c.lineTo(r*.8,-r);c.lineTo(r,r*.4);c.lineTo(-r*.65,r);c.closePath();c.fill();c.strokeStyle="#444e60";c.lineWidth=.7;c.stroke();c.restore()}
+ c.restore()}
+ if(local>2.25&&local<3.3){c.save();c.translate(cx,cy);c.scale(k,k);let a=(local-2.25)/1.05;for(let i=0;i<3;i++){c.save();c.translate(offsets[i]-35,-41);c.clip(shapes[i],"evenodd");let x=-45+a*150;let g=c.createLinearGradient(x-18,0,x+18,0);g.addColorStop(0,"#fff0");g.addColorStop(.5,"#ffffff70");g.addColorStop(1,"#fff0");c.fillStyle=g;c.fillRect(x-18,-6,36,94);c.restore()}c.restore()}
+}
+
+function render(){
+ if(!scene.w||!scene.h)return;
+ ctx.setTransform(scene.dpr,0,0,scene.dpr,0,0);
+ ctx.clearRect(0,0,scene.w,scene.h);
+ drawAssembly(scene);frames++;
+}
+function schedule(){if(running&&visible&&!document.hidden&&!raf)raf=requestAnimationFrame(tick)}
+function tick(now){
+ raf=0;if(!running||!visible||document.hidden){last=0;return}
+ scene.t+=last?Math.min(.064,(now-last)/1000):0;last=now;
+ const end=scene.explode?4.1:3.45;
+ if(scene.t>=end){scene.t=end;running=false;last=0}
+ render();schedule();
+}
+function replay(explode=true){
+ if(raf)cancelAnimationFrame(raf);raf=0;
+ scene.explode=explode;scene.t=0;last=0;running=true;replays++;
+ render();schedule();
+}
+function resize(){
+ const b=el.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,3,Math.sqrt(650000/Math.max(1,b.width*b.height)));
+ scene.w=b.width;scene.h=b.height;scene.dpr=d;
+ // Match the main heading's left alignment, leaving a small bevel margin.
+ scene.cx=113*scaleFor(scene)+3;
+ canvas.width=Math.max(1,Math.round(b.width*d));canvas.height=Math.max(1,Math.round(b.height*d));
+ render();
+}
+if(typeof ResizeObserver!=="undefined")new ResizeObserver(resize).observe(el);else window.addEventListener("resize",resize,{passive:true});
+if(typeof IntersectionObserver!=="undefined")new IntersectionObserver(e=>{visible=e[0].isIntersecting;last=0;if(!visible&&raf){cancelAnimationFrame(raf);raf=0}schedule()}).observe(el);
+document.addEventListener("visibilitychange",()=>{last=0;if(document.hidden&&raf){cancelAnimationFrame(raf);raf=0}schedule()});
+el.addEventListener("click",()=>replay(true));
+scene.t=reduced.matches?3.45:0;running=!reduced.matches;
+resize();el.classList.add("ready");schedule();
+window.magnetic404={status:()=>({time:scene.t,running,exploding:scene.explode,shards:shards.length,replays,frames,ratio:scene.dpr,width:scene.w,height:scene.h})};
+})();
+</script>
+
+</body>
+</html>
