@@ -2,8 +2,6 @@
 
 A collection of reimagined 404 error pages featuring creative designs, immersive 3D experiences, animations, and interactive visuals.
 
-**7 days. 7 interactive 404 experiences. Day 1 of 7 is live.**
-
 | 404 Page | Live Demo |
 | --- | --- |
 | [01 / 07 - Acid](404-acid.html) | [Open](https://mtsk-studio.github.io/404/404-acid.html) |
