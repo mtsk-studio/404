@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
 <meta name="theme-color" content="#000000">
-<meta name="description" content="Seven interactive 404 experiences by MTSK Studio. Day 1 of 7: Acid.">
+<meta name="description" content="Interactive 404 error pages by MTSK Studio.">
 <title>404 Reimagined | MTSK Studio</title>
 <style>
 :root{color-scheme:dark;--bg:#000000;--ink:#f1f3f6;--muted:#a0a8b5;--line:#ffffff18;font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
@@ -21,8 +21,8 @@
 .hero h1 .reimagined{display:block;color:#8c94a0;font-size:clamp(46px,7.4vw,100px);line-height:1.04;letter-spacing:-.075em}
 #magnetic-404{display:block;position:relative;width:min(100%,430px);height:clamp(102px,13vw,176px);margin:0;padding:0;background:none;border:0;cursor:pointer;touch-action:manipulation;overflow:visible;text-align:left;color:#e2e7ef}
 #magnetic-404:focus-visible{outline:2px solid #aab8c7;outline-offset:5px;border-radius:6px}
-#magnetic-canvas{display:block;width:100%;height:100%;opacity:0;pointer-events:none}
-#magnetic-404.ready #magnetic-canvas{opacity:1}
+#magnetic-canvas{display:block;position:absolute;left:50%;top:0;transform:translateX(-50%);width:100vw;height:100%;opacity:0;pointer-events:none;z-index:2}
+.hero.magnetic-ready #magnetic-canvas{opacity:1}
 .magnetic-fallback{position:absolute;inset:0;display:flex;align-items:center;font-size:clamp(100px,14vw,180px);font-weight:850;line-height:1;letter-spacing:-.06em;color:#d4dbe4!important;text-shadow:0 2px #737e8d,0 4px #424851}
 #magnetic-404.ready .magnetic-fallback{visibility:hidden}
 .hero-side{display:flex;flex-direction:column;justify-content:space-between;align-items:flex-end;gap:24px;min-width:0}
@@ -57,7 +57,7 @@
 </head>
 <body>
 
-<main class="shell"><section class="hero"><div class="hero-title"><div class="eyebrow">Interactive web experiments</div><h1><button id="magnetic-404" type="button" aria-label="404 — shatter and reassemble" title="Click to shatter and reassemble"><span class="magnetic-fallback" aria-hidden="true">404</span><canvas id="magnetic-canvas" aria-hidden="true"></canvas></button><span class="reimagined">Reimagined</span></h1></div><div class="hero-side"><a class="github" aria-label="View GitHub repository" title="GitHub repository" href="https://github.com/mtsk-studio/404"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-4.3 1.3-4.3-2.3-6-2.8m12 5v-3.4a3 3 0 0 0-.8-2.3c2.7-.3 5.5-1.3 5.5-6A4.7 4.7 0 0 0 18.4 6a4.3 4.3 0 0 0-.1-3.3S17.3 2.4 15 4a13 13 0 0 0-6 0C6.7 2.4 5.7 2.7 5.7 2.7A4.3 4.3 0 0 0 5.6 6a4.7 4.7 0 0 0-1.3 3.5c0 4.7 2.8 5.7 5.5 6A3 3 0 0 0 9 17.8V21"/></svg></a><p class="intro">Seven interactive 404 experiences. One new world every day. Day 1 of 7 is now live.</p></div></section>
+<main class="shell"><section class="hero"><canvas id="magnetic-canvas" aria-hidden="true"></canvas><div class="hero-title"><div class="eyebrow">Interactive web experiments</div><h1><button id="magnetic-404" type="button" aria-label="404 — shatter and reassemble" title="Click to shatter and reassemble"><span class="magnetic-fallback" aria-hidden="true">404</span></button><span class="reimagined">Reimagined</span></h1></div><div class="hero-side"><a class="github" aria-label="View GitHub repository" title="GitHub repository" href="https://github.com/mtsk-studio/404"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-4.3 1.3-4.3-2.3-6-2.8m12 5v-3.4a3 3 0 0 0-.8-2.3c2.7-.3 5.5-1.3 5.5-6A4.7 4.7 0 0 0 18.4 6a4.3 4.3 0 0 0-.1-3.3S17.3 2.4 15 4a13 13 0 0 0-6 0C6.7 2.4 5.7 2.7 5.7 2.7A4.3 4.3 0 0 0 5.6 6a4.7 4.7 0 0 0-1.3 3.5c0 4.7 2.8 5.7 5.5 6A3 3 0 0 0 9 17.8V21"/></svg></a></div></section>
 <section id="collection" aria-labelledby="collection-title"><div class="section-head"><h2 id="collection-title">The collection</h2><span>01 / 07 EXPERIENCES</span></div><div class="gallery">
 <a class="card" style="--accent:#c2e58b" href="404-acid.html"><div class="preview"><img src="assets/previews/acid.webp" alt="Acid 404 page screenshot" width="960" height="628" fetchpriority="high" decoding="async"><span class="index">01 / 07</span></div><div class="body"><div class="type">Corrosion</div><h3>Acid</h3><p>Corroded numerals chained together in reactive acid. Drag, lift and throw the digits into the liquid.</p><div class="tags"><span>3D</span><span>Physics</span><span>Interactive</span></div><div class="open">Explore experience <span class="arrow" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg></span></div></div></a>
 </div></section></main>
@@ -65,7 +65,7 @@
 <script>
 (()=>{
 "use strict";
-const el=document.getElementById("magnetic-404"),canvas=document.getElementById("magnetic-canvas");
+const el=document.getElementById("magnetic-404"),canvas=document.getElementById("magnetic-canvas"),hero=el.closest(".hero");
 const ctx=canvas.getContext("2d",{alpha:true});
 if(!ctx||typeof Path2D==="undefined")return;
 const PI=Math.PI,TAU=PI*2,cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),mix=(a,b,t)=>a+(b-a)*t,smooth=t=>{t=cl(t);return t*t*(3-2*t)},out=t=>1-Math.pow(1-cl(t),3),rnd=(a,b)=>mix(a,b,Math.random());
@@ -102,19 +102,23 @@ const mask=document.createElement("canvas").getContext("2d"),shards=[];
 for(let n=0;n<3;n++)for(let y=2;y<82;y+=4.4)for(let x=2;x<69;x+=4.4){if(!mask.isPointInPath(shapes[n],x,y,"evenodd"))continue;shards.push({n,x:x-35+offsets[n],y:y-41,r:rnd(1.4,3.1),a:rnd(-PI,PI),rot:rnd(-8,8),sx:rnd(-1,1),sy:rnd(-1,1),delay:rnd(0,.60),bright:rnd(.5,1),shape:Math.random()})}
 
 const reduced=matchMedia("(prefers-reduced-motion: reduce)");
-const scene={ctx,w:0,h:0,dpr:1,cx:0,t:0,explode:false};
+const scene={ctx,w:0,h:0,dpr:1,cx:0,cy:0,k:1,t:0,explode:false};
 let raf=0,last=0,running=false,visible=true,replays=0,frames=0;
-function scaleFor(s){return Math.min(s.h*.0108,s.w/251,1.95)}
+function scaleFor(s){return s.k}
 function drawAssembly(s){
- const c=s.ctx,t=s.t,k=scaleFor(s,"assembly"),cx=s.cx,cy=s.h*.48,ex=s.explode,fly=ex?cl(t/.65):1,local=ex?Math.max(0,t-.65):t;
+ const c=s.ctx,t=s.t,k=scaleFor(s),cx=s.cx,cy=s.cy,ex=s.explode,fly=ex?cl(t/.65):1,local=ex?Math.max(0,t-.65):t;
  // Shards are spatially sampled from the actual glyph silhouette, not arbitrary dots.
  let solid=smooth((local-1.75)/.65);
  if(ex&&t<.65)solid=1-smooth(t/.25);
  if(solid>0){c.save();c.globalAlpha=solid;c.translate(cx,cy);c.scale(k,k);for(let i=0;i<3;i++){c.save();c.translate(offsets[i]-35,-41);metallic(c,shapes[i]);c.restore()}c.restore()}
  if(solid<.999){c.save();c.translate(cx,cy);c.scale(k,k);
  for(const p of shards){let q=cl((local-p.delay)/1.55),ease=smooth(q),spread=ex&&t<.65?out(fly):1-ease;
- let dx=p.sx*Math.min(s.w/k*.31,180)*spread,dy=p.sy*Math.min(s.h/k*.54,92)*spread;
- let xx=p.x+dx,yy=p.y+dy,ang=p.a+p.rot*(1-ease)+(ex?fly*2:0);
+ // Distribute fragments in an irregular, softly tapered cloud spanning the hero.
+ // All positions are relative to the original glyph, not a rectangular title canvas.
+ const theta=p.sx*PI,rad=Math.sqrt((p.sy+1)*.5),px=s.w*.5+Math.cos(theta)*rad*s.w*.465,py=s.h*.49+Math.sin(theta)*rad*s.h*.43;
+ const tx=(px-cx)/k,ty=(py-cy)/k;
+ const arc=Math.sin(spread*PI)*p.sx*Math.min(s.h*.13,45)/k;
+ let xx=mix(p.x,tx,spread),yy=mix(p.y,ty,spread)+arc,ang=p.a+p.rot*(1-ease)+(ex?fly*2:0);
  let opacity=ex&&t<.65?smooth(t/.13):smooth((local-p.delay+.20)/.42)*(1-solid);
  if(opacity<.01)continue;c.save();c.translate(xx,yy);c.rotate(ang);c.scale(1,.48+.52*Math.abs(Math.cos(ang)));c.globalAlpha=opacity;
  const r=p.r,b=Math.floor(140+115*p.bright*(.65+.35*Math.abs(Math.cos(ang))));c.fillStyle="rgb("+b+","+Math.min(255,b+8)+","+Math.min(255,b+17)+")";
@@ -143,20 +147,21 @@ function replay(explode=true){
  render();schedule();
 }
 function resize(){
- const b=el.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,3,Math.sqrt(650000/Math.max(1,b.width*b.height)));
- scene.w=b.width;scene.h=b.height;scene.dpr=d;
- // Match the main heading's left alignment, leaving a small bevel margin.
- scene.cx=113*scaleFor(scene)+3;
- canvas.width=Math.max(1,Math.round(b.width*d));canvas.height=Math.max(1,Math.round(b.height*d));
+ const b=el.getBoundingClientRect(),a=canvas.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,3,Math.sqrt(2500000/Math.max(1,a.width*a.height)));
+ scene.w=a.width;scene.h=a.height;scene.dpr=d;
+ scene.k=Math.min(b.height*.0108,b.width/251,1.95);
+ scene.cx=b.left-a.left+113*scene.k+3;
+ scene.cy=b.top-a.top+b.height*.48;
+ canvas.width=Math.max(1,Math.round(a.width*d));canvas.height=Math.max(1,Math.round(a.height*d));
  render();
 }
-if(typeof ResizeObserver!=="undefined")new ResizeObserver(resize).observe(el);else window.addEventListener("resize",resize,{passive:true});
+if(typeof ResizeObserver!=="undefined"){const ro=new ResizeObserver(resize);ro.observe(el);ro.observe(hero)}window.addEventListener("resize",resize,{passive:true});
 if(typeof IntersectionObserver!=="undefined")new IntersectionObserver(e=>{visible=e[0].isIntersecting;last=0;if(!visible&&raf){cancelAnimationFrame(raf);raf=0}schedule()}).observe(el);
 document.addEventListener("visibilitychange",()=>{last=0;if(document.hidden&&raf){cancelAnimationFrame(raf);raf=0}schedule()});
 el.addEventListener("click",()=>replay(true));
 scene.t=reduced.matches?3.45:0;running=!reduced.matches;
-resize();el.classList.add("ready");schedule();
-window.magnetic404={status:()=>({time:scene.t,running,exploding:scene.explode,shards:shards.length,replays,frames,ratio:scene.dpr,width:scene.w,height:scene.h})};
+resize();el.classList.add("ready");hero.classList.add("magnetic-ready");schedule();
+window.magnetic404={status:()=>({time:scene.t,running,exploding:scene.explode,shards:shards.length,replays,frames,ratio:scene.dpr,width:scene.w,height:scene.h,titleX:scene.cx,titleY:scene.cy})};
 })();
 </script>
 
