@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<!-- Off-axis 404 "Liquid Chrome". Original procedural WebGL2 liquid-mercury & thin-film
+     iridescent glass sculpture using true asymmetric frustum off-axis projection. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover, maximum-scale=1, user-scalable=no">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#050507">
+<title>404 - Bent Reality</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#040406;
+    --ink:#f5f7fa;
+    --mute:#8e95a5;
+    --cyan:#5eead4;
+    --violet:#a78bfa;
+    --pink:#f472b6;
+    --line:rgba(255,255,255,.14);
+    --mono:"IBM Plex Mono",ui-monospace,monospace;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;width:100%;height:100%;overflow:hidden;background:var(--bg);color:var(--ink)}
+  body{
+    min-height:100vh;min-height:100dvh;
+    font-family:"Plus Jakarta Sans",system-ui,sans-serif;
+    -webkit-font-smoothing:antialiased;
+    background:
+      radial-gradient(960px 540px at 50% 42%,rgba(167,139,250,.08),transparent 70%),
+      radial-gradient(1300px 760px at 50% 62%,rgba(94,234,212,.06),transparent 72%),
+      var(--bg);
+  }
+  .btn{cursor:pointer}
+  @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+  .frame{
+    position:relative;
+    width:100%;
+    height:100vh;
+    height:100dvh;
+    overflow:hidden;
+    background:#030305;
+    isolation:isolate;
+  }
+
+  canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+
+  .glass-fx{
+    position:absolute;inset:0;pointer-events:none;z-index:1;
+    background:
+      linear-gradient(to top,rgba(3,3,5,.94) 0%,rgba(3,3,5,.58) 23%,transparent 46%),
+      radial-gradient(125% 95% at 50% 42%,transparent 55%,rgba(0,0,0,.65) 100%);
+
+  }
+
+  .fallback{display:none;position:absolute;inset:0;place-items:center;z-index:0;background:radial-gradient(circle at 50% 40%,#171722,#030305 64%)}
+  .fallback span{font:700 clamp(96px,22vw,240px)/1 "Plus Jakarta Sans",sans-serif;letter-spacing:-.05em;color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.5);transform:translateY(-20%)}
+  .nogl .fallback{display:grid}.nogl canvas{display:none}
+
+  .hud{
+    position:absolute;inset:0;z-index:3;pointer-events:none;
+    display:flex;flex-direction:column;justify-content:space-between;align-items:center;
+    --hud-pad:clamp(16px,2.8vw,36px);
+    padding:var(--hud-pad);
+    padding-top:max(var(--hud-pad),env(safe-area-inset-top));
+    padding-right:max(var(--hud-pad),env(safe-area-inset-right));
+    padding-bottom:max(var(--hud-pad),env(safe-area-inset-bottom));
+    padding-left:max(var(--hud-pad),env(safe-area-inset-left));
+  }
+
+  .bar{
+    width:100%;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;
+    font:500 11px/1.2 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--mute);
+  }
+  .bar .mid{color:var(--ink);display:flex;align-items:center;gap:8px}
+  .bar .mid i{
+    width:7px;height:7px;border-radius:50%;
+    background:linear-gradient(135deg,var(--cyan),var(--violet),var(--pink));
+    box-shadow:0 0 12px rgba(167,139,250,.8);
+  }
+  .readout{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+
+  .content{width:100%;max-width:720px;text-align:center;display:flex;flex-direction:column;align-items:center}
+  h1{
+    margin:0 0 22px;
+    font-size:clamp(28px,3.8vw,48px);font-weight:700;line-height:1.04;letter-spacing:-.03em;
+    min-height:1.08em;
+  }
+  h1 span{
+    background:linear-gradient(95deg,#ffffff 0%,#a5f3fc 32%,#c4b5fd 66%,#f9a8d4 100%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .content p{
+    margin:0 0 20px;color:var(--mute);
+    font-size:clamp(13.5px,1.2vw,15.5px);line-height:1.55;max-width:44ch;
+  }
+
+  .actions{pointer-events:auto;display:flex;justify-content:center}
+  .btn{
+    position:relative;appearance:none;border:0;text-decoration:none;
+    display:inline-flex;align-items:center;gap:10px;
+    height:46px;padding:0 24px;border-radius:999px;
+    background:rgba(255,255,255,.08);
+    color:var(--ink);
+    font:600 14px/1 "Plus Jakarta Sans",sans-serif;letter-spacing:.01em;
+    backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+    box-shadow:
+      inset 0 0 0 1px rgba(255,255,255,.24),
+      inset 0 1px 0 rgba(255,255,255,.35),
+      0 12px 32px -8px rgba(0,0,0,.7);
+    overflow:hidden;
+    transition:transform .18s cubic-bezier(.22,1,.36,1),box-shadow .24s ease,background-color .24s ease;
+  }
+  .btn::before{
+    content:'';position:absolute;inset:0;
+    background:linear-gradient(110deg,transparent 20%,rgba(94,234,212,.25) 45%,rgba(167,139,250,.28) 60%,transparent 85%);
+    transform:translateX(-120%);transition:transform .55s cubic-bezier(.16,1,.3,1);
+  }
+  .btn:hover::before{transform:translateX(120%)}
+  .btn:hover{
+    background:rgba(255,255,255,.14);
+    box-shadow:
+      inset 0 0 0 1px rgba(255,255,255,.48),
+      0 0 32px rgba(167,139,250,.32),
+      0 14px 36px -8px rgba(0,0,0,.85);
+  }
+  .btn:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+  .btn svg{width:16px;height:16px;transition:transform .22s ease}
+  .btn:hover svg{transform:translateX(-3px)}
+
+  .hint{
+    margin-top:12px;font:400 10.5px/1 var(--mono);letter-spacing:.15em;text-transform:uppercase;
+    color:rgba(142,149,165,.62);
+  }
+
+  @media (max-width:720px),(orientation:portrait) and (max-width:1024px){
+    .bar{grid-template-columns:auto 1fr}.bar .left{display:none}
+    .actions{width:100%}.btn{flex:1 1 auto;max-width:340px;justify-content:center}
+  }
+  @media (max-height:480px){
+    .hud{--hud-pad:12px}
+    h1{font-size:clamp(20px,5vh,32px);margin-bottom:10px}
+    .btn{height:44px;padding-inline:20px}
+  }
+  @media (max-width:360px){
+    h1{font-size:clamp(23px,7.5vw,28px);margin-bottom:14px}
+  }
+</style>
+<!-- Prevent in-page zoom gestures from disrupting the interactive layout. Browser-level zoom and accessibility overrides remain available. -->
+<script>
+(() => {
+  "use strict";
+  const prevent = event => { if (event.cancelable) event.preventDefault(); };
+  window.addEventListener("wheel", event => {
+    if (event.ctrlKey || event.metaKey) prevent(event);
+  }, {capture:true, passive:false});
+  window.addEventListener("keydown", event => {
+    if (!(event.ctrlKey || event.metaKey) || event.altKey) return;
+    // Leave Ctrl/Cmd+0 available to restore the browser's default zoom.
+    if (["+", "=", "-", "_", "Add", "Subtract"].includes(event.key) ||
+        ["NumpadAdd", "NumpadSubtract", "Equal", "Minus"].includes(event.code))
+      prevent(event);
+  }, {capture:true});
+  // Safari's proprietary gesture events; normal single-finger input is unaffected.
+  for (const type of ["gesturestart", "gesturechange"])
+    window.addEventListener(type, prevent, {capture:true, passive:false});
+})();
+</script>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2218%22%20fill%3D%22%2345413d%22%2F%3E%3Cpath%20d%3D%22M15%2018L47%2014L49%2046L17%2050ZM22%2025L40%2022L42%2039L24%2042Z%22%20fill%3D%22none%22%20stroke%3D%22%23fff8e5%22%20stroke-width%3D%224%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E"></head>
+<body>
+
+<main class="frame" id="frame">
+  <canvas id="scene" role="img" aria-label="An off-axis 3D dark studio chamber containing liquid-chrome 404 sculptures and a rippling iridescent mercury torus-knot surrounded by floating glass droplets."></canvas>
+  <div class="fallback" aria-hidden="true"><span>404</span></div>
+  <noscript><style>.fallback{display:grid}</style></noscript>
+  <div class="glass-fx"></div>
+
+  <div class="hud">
+    <div></div>
+    <div class="content" id="content">
+      <h1 id="headline">Reality bent <span>out of shape.</span></h1>
+      <div class="actions">
+        <a href="./" class="btn" id="home-btn" aria-label="Go Home">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
+          <span>Go Home</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</main>
+
+
+<script>
+(() => {
+  'use strict';
+  const frame = document.getElementById('frame');
+  const canvas = document.getElementById('scene');
+  const content = document.getElementById('content');
+  const headline = document.getElementById('headline');
+  const homeBtn = document.getElementById('home-btn');
+
+  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+
+  // Kinetic scramble
+  const GLYPHS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789/∆◊';
+  let scrambleGeneration = 0;
+  function scrambleHeadline(explicit = false) {
+    if (!headline || (reduceMotion.matches && !explicit)) return;
+    const generation = ++scrambleGeneration;
+    const prefix = 'Reality bent ';
+    const accent = 'out of shape.';
+    const full = prefix + accent;
+    const start = performance.now();
+    function step(now) {
+      if (generation !== scrambleGeneration) return;
+      const p = Math.min((now - start) / (reduceMotion.matches ? 400 : 850), 1);
+      const rev = Math.floor(p * full.length);
+      let a = '', b = '';
+      for (let i = 0; i < full.length; i++) {
+        const ch = full[i] === ' ' ? ' ' : (i < rev ? full[i] : GLYPHS[Math.floor(Math.random() * GLYPHS.length)]);
+        if (i < prefix.length) a += ch; else b += ch;
+      }
+      headline.innerHTML = `${a}<span>${b}</span>`;
+      if (p < 1) requestAnimationFrame(step);
+      else headline.innerHTML = `${prefix}<span>${accent}</span>`;
+    }
+    requestAnimationFrame(step);
+  }
+
+  const gl = canvas.getContext('webgl2', {antialias:true, alpha:false, depth:true, powerPreference:'high-performance'});
+  if (!gl) { frame.classList.add('nogl'); return; }
+
+  const TAU = Math.PI * 2, FPS = 30;
+  const {sin, cos, min, max, hypot, PI, exp, abs} = Math;
+  setTimeout(scrambleHeadline, 180);
+
+  // ---------- Math ----------
+  const sub = (a,b) => [a[0]-b[0], a[1]-b[1], a[2]-b[2]];
+  const cross = (a,b) => [a[1]*b[2]-a[2]*b[1], a[2]*b[0]-a[0]*b[2], a[0]*b[1]-a[1]*b[0]];
+  const unit = a => { const l = hypot(a[0],a[1],a[2]) || 1; return [a[0]/l, a[1]/l, a[2]/l]; };
+  const unit2 = a => { const l = hypot(a[0],a[1]) || 1; return [a[0]/l, a[1]/l]; };
+  const T = (x=0,y=0,z=0) => [1,0,0,0, 0,1,0,0, 0,0,1,0, x,y,z,1];
+  const Sc = (x,y=x,z=x) => [x,0,0,0, 0,y,0,0, 0,0,z,0, 0,0,0,1];
+  const rotX = a => [1,0,0,0, 0,cos(a),sin(a),0, 0,-sin(a),cos(a),0, 0,0,0,1];
+  const rotY = a => [cos(a),0,-sin(a),0, 0,1,0,0, sin(a),0,cos(a),0, 0,0,0,1];
+  const rotZ = a => [cos(a),sin(a),0,0, -sin(a),cos(a),0,0, 0,0,1,0, 0,0,0,1];
+  const I = T();
+  function mul(a,b) {
+    const o = new Float32Array(16);
+    for (let c=0;c<4;c++) for (let r=0;r<4;r++) { let s=0; for (let k=0;k<4;k++) s += a[4*k+r]*b[4*c+k]; o[4*c+r] = s; }
+    return o;
+  }
+  const comp = (...m) => m.reduce(mul);
+  const pt = (m,p,w) => [0,1,2].map(i => m[i]*p[0]+m[4+i]*p[1]+m[8+i]*p[2]+w*m[12+i]);
+
+  let W = 5.3, H = 3;
+  function windowCamera(eye) {
+    const [x,y,d] = eye, near = .3, far = 120;
+    return mul([d/W,0,0,0, 0,d/H,0,0, -x/W,-y/H,-(far+near)/(far-near),-1, 0,0,-2*near*far/(far-near),0], T(-x,-y,-d));
+  }
+
+  // ---------- Geometry: [pos3, normal3, mat4] (mat.a: 1=liquid chrome, 2=iridescent glass, 3=chrome+ripple) ----------
+  const MAT_CHROME = [0.92, 0.94, 0.98, 1.0];
+  const MAT_GLASS  = [0.85, 0.92, 1.00, 2.0];
+  const MAT_LIQUID = [0.96, 0.97, 1.00, 3.0];
+
+  function quad(mesh,p,mat,m=I,ns=null) {
+    const f = unit(cross(sub(p[1],p[0]), sub(p[2],p[0]))), n = ns || [f,f,f,f];
+    const v = p.map((q,i) => [...pt(m,q,1), ...unit(pt(m,n[i],0)), ...mat]);
+    for (const i of [0,1,2,0,2,3]) mesh.push(...v[i]);
+  }
+  function triN(mesh,a,b,c,n,mat,m) { const wn = unit(pt(m,n,0)); for (const q of [a,b,c]) mesh.push(...pt(m,q,1), ...wn, ...mat); }
+  function inset(poly,b) {
+    const n = poly.length;
+    return poly.map((v,i) => {
+      const p = poly[(i-1+n)%n], q = poly[(i+1)%n];
+      const e1 = unit2([v[0]-p[0], v[1]-p[1]]), e2 = unit2([q[0]-v[0], q[1]-v[1]]);
+      const n1 = [-e1[1], e1[0]], n2 = [-e2[1], e2[0]], s = 1 + n1[0]*n2[0] + n1[1]*n2[1];
+      return [v[0]+b*(n1[0]+n2[0])/s, v[1]+b*(n1[1]+n2[1])/s];
+    });
+  }
+  function extrude(mesh,poly,hz,b,faceMat,sideMat,m=I) {
+    const inn = inset(poly,b), n = poly.length;
+    for (let i=1;i<n-1;i++) {
+      triN(mesh,[...inn[0],hz],[...inn[i],hz],[...inn[i+1],hz],[0,0,1],faceMat,m);
+      triN(mesh,[...inn[0],-hz],[...inn[i+1],-hz],[...inn[i],-hz],[0,0,-1],faceMat,m);
+    }
+    for (let i=0;i<n;i++) {
+      const j = (i+1)%n, e = unit2([poly[j][0]-poly[i][0], poly[j][1]-poly[i][1]]), out = [e[1], -e[0]];
+      const O = (k,z) => [poly[k][0], poly[k][1], z], N = (k,z) => [inn[k][0], inn[k][1], z];
+      const side = [out[0], out[1], 0];
+      quad(mesh,[O(i,-hz+b),O(j,-hz+b),O(j,hz-b),O(i,hz-b)],sideMat,m,[side,side,side,side]);
+      const cf = unit([out[0], out[1], 1]), cb = unit([out[0], out[1], -1]);
+      quad(mesh,[O(i,hz-b),O(j,hz-b),N(j,hz),N(i,hz)],sideMat,m,[cf,cf,cf,cf]);
+      quad(mesh,[N(i,-hz),N(j,-hz),O(j,-hz+b),O(i,-hz+b)],sideMat,m,[cb,cb,cb,cb]);
+    }
+  }
+
+  // Smooth rounded tubular Liquid-Chrome '4' matching the organic '0'
+  function addCapsule(mesh, a, b, r, mat, seg=24) {
+    const d = sub(b, a), len = hypot(d[0], d[1], d[2]) || 1;
+    const dir = [d[0]/len, d[1]/len, d[2]/len];
+    const up = abs(dir[2]) < 0.9 ? [0,0,1] : [1,0,0];
+    const u = unit(cross(up, dir)), v = unit(cross(dir, u));
+    const rings = 10;
+    for (let s = 0; s < rings; s++) {
+      const t0 = s / rings, t1 = (s + 1) / rings;
+      const p0 = [a[0]+d[0]*t0, a[1]+d[1]*t0, a[2]+d[2]*t0];
+      const p1 = [a[0]+d[0]*t1, a[1]+d[1]*t1, a[2]+d[2]*t1];
+      for (let i = 0; i < seg; i++) {
+        const a0 = TAU*i/seg, a1 = TAU*(i+1)/seg;
+        const n0 = [u[0]*cos(a0)+v[0]*sin(a0), u[1]*cos(a0)+v[1]*sin(a0), u[2]*cos(a0)+v[2]*sin(a0)];
+        const n1 = [u[0]*cos(a1)+v[0]*sin(a1), u[1]*cos(a1)+v[1]*sin(a1), u[2]*cos(a1)+v[2]*sin(a1)];
+        const q00 = [p0[0]+n0[0]*r, p0[1]+n0[1]*r, p0[2]+n0[2]*r];
+        const q01 = [p0[0]+n1[0]*r, p0[1]+n1[1]*r, p0[2]+n1[2]*r];
+        const q11 = [p1[0]+n1[0]*r, p1[1]+n1[1]*r, p1[2]+n1[2]*r];
+        const q10 = [p1[0]+n0[0]*r, p1[1]+n0[1]*r, p1[2]+n0[2]*r];
+        quad(mesh, [q00,q01,q11,q10], mat, I, [n0,n1,n1,n0]);
+      }
+    }
+    // Smooth spherical endcaps
+    const cap = buildSphere(r, mat, seg, 12);
+    for (const pt0 of [a, b]) {
+      for (let i = 0; i < cap.length; i += 10) {
+        mesh.push(cap[i]+pt0[0], cap[i+1]+pt0[1], cap[i+2]+pt0[2], cap[i+3], cap[i+4], cap[i+5], cap[i+6], cap[i+7], cap[i+8], cap[i+9]);
+      }
+    }
+  }
+
+  function buildChromeFour() {
+    const m = [];
+    const r = 0.25;
+    // Vertical stem, horizontal bar, and diagonal leg — all smooth liquid-chrome tubes
+    addCapsule(m, [0.42, -1.25, 0], [0.42, 1.25, 0], r, MAT_LIQUID);
+    addCapsule(m, [-0.88, -0.35, 0], [0.88, -0.35, 0], r * 0.92, MAT_LIQUID);
+    addCapsule(m, [-0.88, -0.35, 0], [0.42, 1.25, 0], r * 0.92, MAT_LIQUID);
+    return m;
+  }
+
+  // High-res organic Torus for the central Liquid-Mercury '0'
+  function buildLiquidTorus(R=1.18, r=0.34, seg=96, tube=36) {
+    const m = [];
+    const P = (i,j) => {
+      const u = TAU*i/seg, v = TAU*j/tube;
+      const sx = 0.88, sy = 1.16;
+      return {
+        p: [(R + r*cos(v))*cos(u)*sx, (R + r*cos(v))*sin(u)*sy, r*sin(v)],
+        n: unit([cos(v)*cos(u)/sx, cos(v)*sin(u)/sy, sin(v)])
+      };
+    };
+    for (let i=0;i<seg;i++) for (let j=0;j<tube;j++) {
+      const a = P(i,j), b = P(i+1,j), c = P(i+1,j+1), d = P(i,j+1);
+      quad(m, [a.p,b.p,c.p,d.p], MAT_LIQUID, I, [a.n,b.n,c.n,d.n]);
+    }
+    return m;
+  }
+
+  function buildSphere(r, mat, seg=44, rings=26) {
+    const m = [];
+    const P = (i,j) => { const th = PI*i/rings, ph = TAU*j/seg; return [r*sin(th)*cos(ph), r*cos(th), r*sin(th)*sin(ph)]; };
+    for (let i=0;i<rings;i++) for (let j=0;j<seg;j++) {
+      const ps = [P(i,j),P(i+1,j),P(i+1,j+1),P(i,j+1)];
+      quad(m, ps, mat, I, ps.map(unit));
+    }
+    return m;
+  }
+
+  function buildStudioRoom(W, H, D) {
+    const m = [];
+    const Q = (a,b,c,d,n) => { for (const p of [a,b,c,a,c,d]) m.push(...p,...n,0,0,0,0); };
+    Q([-W,-H,0],[W,-H,0],[W,-H,-D],[-W,-H,-D],[0,1,0]);
+    Q([-W,H,0],[-W,H,-D],[W,H,-D],[W,H,0],[0,-1,0]);
+    Q([-W,-H,0],[-W,-H,-D],[-W,H,-D],[-W,H,0],[1,0,0]);
+    Q([W,-H,0],[W,H,0],[W,H,-D],[W,-H,-D],[-1,0,0]);
+    Q([-W,-H,-D],[W,-H,-D],[W,H,-D],[-W,H,-D],[0,0,1]);
+    return m;
+  }
+
+  // ---------- Shaders (Liquid Mercury Displacement + Thin-Film Iridescence) ----------
+  const VS = `#version 300 es
+  layout(location=0) in vec3 aP; layout(location=1) in vec3 aN; layout(location=2) in vec4 aS;
+  uniform mat4 model, camera;
+  uniform float time, ripple;
+  out vec3 vW, vN; out vec4 vS;
+  void main(){
+    vec3 pos = aP;
+    vec3 norm = aN;
+    if (aS.a > 2.5) {
+      // Organic liquid-mercury vertex wave harmonic + analytical normal perturbation
+      float amp = 0.022 + ripple * 0.065;
+      float w1 = sin(pos.x * 3.4 + time * 2.1) * cos(pos.y * 2.8 - time * 1.7);
+      float w2 = sin(pos.y * 4.5 + pos.z * 3.1 + time * 2.6);
+      float disp = (w1 * 0.65 + w2 * 0.35) * amp;
+      pos += norm * disp;
+      vec3 tang = normalize(cross(norm, vec3(0.0, 1.0, 0.1)));
+      norm = normalize(norm + tang * (cos(pos.x * 3.4 + time * 2.1) * amp * 2.4));
+    }
+    vec4 p = model * vec4(pos, 1.0);
+    vW = p.xyz;
+    vN = mat3(model) * norm;
+    vS = aS;
+    gl_Position = camera * p;
+  }`;
+
+  const TONE = `vec3 tone(vec3 c){ return clamp(c*(2.51*c+.03)/(c*(2.43*c+.59)+.14),0.,1.); }`;
+
+  const MESH_FS = `#version 300 es
+  precision highp float;
+  in vec3 vW, vN; in vec4 vS;
+  uniform vec3 eye; uniform float time, ripple;
+  out vec4 o;
+  ${TONE}
+
+  // Thin-film spectral interference palette
+  vec3 iridescence(float t){
+    return 0.5 + 0.5 * cos(6.28318 * (t + vec3(0.0, 0.33, 0.67)));
+  }
+
+  // High-contrast studio softbox environment map
+  vec3 studioEnv(vec3 r){
+    vec3 c = vec3(0.015, 0.016, 0.024);
+    // Crisp overhead & side softboxes
+    float topBox = smoothstep(0.55, 0.88, r.y) * smoothstep(0.65, 0.1, abs(r.x));
+    float leftStrip = smoothstep(0.75, 0.94, -r.x) * smoothstep(0.8, 0.1, abs(r.y));
+    float rightStrip = smoothstep(0.75, 0.94, r.x) * smoothstep(0.8, 0.1, abs(r.y));
+    float horizon = pow(1.0 - abs(r.y), 8.0);
+
+    c += vec3(1.0, 0.99, 0.97) * topBox * 2.2;
+    c += vec3(0.55, 0.95, 0.92) * leftStrip * 1.45;
+    c += vec3(0.82, 0.62, 1.00) * rightStrip * 1.45;
+    c += vec3(0.35, 0.42, 0.58) * horizon * 0.65;
+    return c;
+  }
+
+  void main(){
+    vec3 n = normalize(vN);
+    vec3 v = normalize(eye - vW);
+    float ndv = clamp(dot(n, v), 0.0, 1.0);
+    float fres = pow(1.0 - ndv, 3.2);
+    float fog = exp(-max(-vW.z, 0.0) * 0.018);
+
+    vec3 r = reflect(-v, n);
+    vec3 envCol = studioEnv(r);
+
+    // Spectral thin-film interference driven by viewing angle + surface curve
+    vec3 film = iridescence(ndv * 1.45 + dot(r, vec3(0.3, 0.5, 0.2)) * 0.4 + time * 0.06);
+
+    float isGlass = (vS.a > 1.5 && vS.a < 2.5) ? 1.0 : 0.0;
+    float isLiquid = (vS.a > 2.5) ? 1.0 : 0.0;
+
+    // Liquid mercury blends pure mirror chrome with subtle iridescent Fresnel prism edges
+    vec3 baseChrome = envCol * vS.rgb;
+    vec3 prismEdge = film * (0.45 + 0.9 * fres + ripple * 0.6);
+    vec3 col = mix(baseChrome, prismEdge, mix(0.28, 0.55, fres) + isGlass * 0.28 + isLiquid * 0.14);
+
+    // Razor-sharp studio rim highlight
+    col += vec3(0.95, 0.98, 1.0) * pow(fres, 2.2) * (0.65 + ripple * 0.8);
+
+    o = vec4(tone(col) * fog, 1.0);
+  }`;
+
+  const ROOM_FS = `#version 300 es
+  precision highp float;
+  in vec3 vW, vN; in vec4 vS;
+  uniform vec3 eye; uniform float time, shockR, shockA;
+  out vec4 o;
+  ${TONE}
+  vec3 iridescence(float t){
+    return 0.5 + 0.5 * cos(6.28318 * (t + vec3(0.0, 0.33, 0.67)));
+  }
+  void main(){
+    vec3 n = normalize(vN), p = vW;
+    float d = max(-p.z, 0.0);
+    float fog = exp(-d * 0.048) * (1.0 - smoothstep(28.0, 54.0, d));
+
+    // Subtle dark satin studio architecture with sweeping iridescent light ribs
+    float rib = smoothstep(0.94, 0.995, abs(sin(d * 0.95)));
+    float dist = length(p - vec3(0.0, 0.0, -4.0));
+    float ring = exp(-pow((dist - shockR) * 1.5, 2.0)) * shockA;
+
+    vec3 v = normalize(eye - p);
+    float fres = pow(1.0 - max(dot(n, v), 0.0), 3.0);
+    vec3 irid = iridescence(d * 0.04 + fres * 0.6 - time * 0.08);
+
+    vec3 c = vec3(0.012, 0.013, 0.018);
+    c += irid * rib * 0.16;
+    c += vec3(0.18, 0.20, 0.28) * fres * 0.12;
+    c += irid * ring * 0.75;
+
+    o = vec4(tone(c * fog), 1.0);
+  }`;
+
+  // ---------- GL Setup ----------
+  let progs, vaos, roomVao = null;
+  function compile(vs,fs) {
+    const p = gl.createProgram();
+    for (const [type,src] of [[gl.VERTEX_SHADER,vs],[gl.FRAGMENT_SHADER,fs]]) {
+      const s = gl.createShader(type); gl.shaderSource(s,src); gl.compileShader(s);
+      if (!gl.getShaderParameter(s,gl.COMPILE_STATUS)) throw Error(gl.getShaderInfoLog(s));
+      gl.attachShader(p,s);
+    }
+    gl.linkProgram(p);
+    if (!gl.getProgramParameter(p,gl.LINK_STATUS)) throw Error(gl.getProgramInfoLog(p));
+    const u = {}, n = gl.getProgramParameter(p,gl.ACTIVE_UNIFORMS);
+    for (let i=0;i<n;i++) { const nm = gl.getActiveUniform(p,i).name; u[nm] = gl.getUniformLocation(p,nm); }
+    return {p,u};
+  }
+  function meshVao(data, old) {
+    if (old) { gl.deleteBuffer(old.buf); gl.deleteVertexArray(old.vao); }
+    const vao = gl.createVertexArray(), buf = gl.createBuffer();
+    gl.bindVertexArray(vao); gl.bindBuffer(gl.ARRAY_BUFFER,buf);
+    gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(data),gl.STATIC_DRAW);
+    gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0,3,gl.FLOAT,false,40,0);
+    gl.enableVertexAttribArray(1); gl.vertexAttribPointer(1,3,gl.FLOAT,false,40,12);
+    gl.enableVertexAttribArray(2); gl.vertexAttribPointer(2,4,gl.FLOAT,false,40,24);
+    gl.bindVertexArray(null);
+    return {vao,buf,count:data.length/10};
+  }
+
+  function init() {
+    progs = {mesh:compile(VS,MESH_FS), room:compile(VS,ROOM_FS)};
+    vaos = {
+      four:      meshVao(buildChromeFour()),
+      torus0:    meshVao(buildLiquidTorus(1.18, 0.27, 64, 24)),
+      innerRing: meshVao(buildLiquidTorus(0.76, 0.085, 56, 18)),
+      coreRing:  meshVao(buildLiquidTorus(0.46, 0.06, 48, 16)),
+      droplet:   meshVao(buildSphere(0.11, MAT_LIQUID, 28, 18)),
+      orb:       meshVao(buildSphere(0.075, MAT_GLASS, 24, 14))
+    };
+    roomVao = null;
+  }
+
+  // ---------- Layout ----------
+  const D = 24, Z_DEPTH = 4.2;
+  const layout = {s: 0.45, yc: 0.3};
+  function relayout() {
+    const w = frame.clientWidth, h = frame.clientHeight;
+    if (!w || !h) return;
+    // Limit the full-screen drawing buffer on high-DPI and mobile GPUs.
+    const dpr = min(window.devicePixelRatio || 1, 2, 2400/w, 2400/h, Math.sqrt(2600000/(w*h)));
+    canvas.width = Math.round(w*dpr); canvas.height = Math.round(h*dpr);
+    H = 3; W = H * w / h;
+
+    const pad = parseFloat(getComputedStyle(content.parentElement).paddingBottom) || 24;
+    const topF = 0.08;
+    const botF = min((content.offsetHeight + pad + 22) / h, 0.56);
+    const ndcTop = 1 - 2 * topF;
+    const ndcBot = -1 + 2 * botF;
+    layout.yc = ((ndcTop + ndcBot) / 2) * H;
+    const availH = max((ndcTop - ndcBot) * H, 1.0);
+    layout.s = max(min(availH / 3.4, W / 5.4) * 0.88, 0.04);
+
+    if (vaos) roomVao = meshVao(buildStudioRoom(W, H, 54), roomVao);
+    gl.viewport(0, 0, canvas.width, canvas.height);
+    if (!running) draw(simTime);
+  }
+
+  // ---------- Interaction ----------
+  const look = {x:0, y:0, active:false, mode:'none'};
+  const eye = [0, 0, D];
+  let autoAmp = 1, pulseAt = -99, rippleAmp = 0, downAt = null;
+  // Ring phase is persistent. Clicks add angular momentum, never an angle offset.
+  let ringY = 1.4 * .65, ringX = .55 + 1.4 * .35;
+  let coreX = -1.4 * .85, coreZ = 1.4 * .55;
+  let spinEnergy = 0, spinVelocity = 0;
+
+  function setFromClient(cx, cy) {
+    const r = frame.getBoundingClientRect();
+    look.x = max(-1.2, min(1.2, ((cx - r.left) / r.width) * 2 - 1));
+    look.y = max(-1.2, min(1.2, -(((cy - r.top) / r.height) * 2 - 1)));
+  }
+  function triggerRipple() {
+    pulseAt = performance.now();
+    rippleAmp = 1.0;
+    spinEnergy = min(3.4, spinEnergy + 1.25);
+    scrambleHeadline(true);
+  }
+
+  // Mouse hover controls the camera. Every primary click/tap shares one
+  // activation path, and a touch drag is not misclassified as a tap.
+  window.addEventListener('pointermove', e => {
+    if (e.pointerType === 'mouse') {
+      look.active = true; look.mode = 'mouse';
+      setFromClient(e.clientX, e.clientY);
+    }
+  }, {passive:true});
+
+  document.documentElement.addEventListener('mouseleave', () => {
+    if (look.mode === 'mouse') look.active = false;
+  });
+
+  frame.addEventListener('pointerdown', e => {
+    if (!e.isPrimary || e.button !== 0 || e.target.closest('a,button')) return;
+    look.active = true;
+    look.mode = e.pointerType === 'mouse' ? 'mouse' : 'touch';
+    setFromClient(e.clientX, e.clientY);
+    downAt = {id:e.pointerId, x:e.clientX, y:e.clientY, t:performance.now()};
+    try { frame.setPointerCapture(e.pointerId); } catch {}
+  });
+  frame.addEventListener('pointermove', e => {
+    if (downAt?.id === e.pointerId && look.mode === 'touch')
+      setFromClient(e.clientX, e.clientY);
+  }, {passive:true});
+  frame.addEventListener('pointerup', e => {
+    if (downAt?.id !== e.pointerId) return;
+    const tap = hypot(e.clientX-downAt.x,e.clientY-downAt.y) < 14
+      && performance.now()-downAt.t < 600;
+    downAt = null;
+    if (e.pointerType !== 'mouse') look.active = false;
+    if (tap) triggerRipple();
+  });
+  function cancelPointer(e) {
+    if (downAt?.id !== e.pointerId) return;
+    downAt = null;
+    if (look.mode === 'touch') look.active = false;
+  }
+  frame.addEventListener('pointercancel', cancelPointer);
+  frame.addEventListener('lostpointercapture', cancelPointer);
+
+  if (homeBtn) {
+    homeBtn.addEventListener('pointerleave', () => { homeBtn.style.transform = ''; });
+    homeBtn.addEventListener('pointermove', e => {
+      const r = homeBtn.getBoundingClientRect();
+      homeBtn.style.transform = `translate3d(${(e.clientX-(r.left+r.width/2))*0.24}px,${(e.clientY-(r.top+r.height/2))*0.3}px,0)`;
+    });
+
+  }
+
+  // Subtle floating mercury micro-beads (some z > 0 in front of the window)
+  const droplets = [
+    {x:-3.3, y: 1.5, z: 1.2, sc: 0.9, ph: 0.4, orb:false},
+    {x: 3.3, y: 1.4, z: 1.5, sc: 0.8, ph: 1.9, orb:true},
+    {x:-2.9, y:-0.8, z: 1.0, sc: 0.75, ph: 3.1, orb:true},
+    {x: 2.9, y:-0.9, z: 1.3, sc: 0.85, ph: 4.5, orb:false},
+    {x:-2.5, y: 1.8, z:-6.8, sc: 1.1, ph: 2.2, orb:false},
+    {x: 2.6, y:-1.2, z:-7.5, sc: 1.0, ph: 5.1, orb:true}
+  ];
+
+  // ---------- Render ----------
+  const sgn = v => (v < 0 ? '−' : '+') + abs(v).toFixed(2);
+
+  function draw(t, dt=0) {
+    if (!progs || !roomVao) return;
+    autoAmp += ((look.active ? .3 : 1) - autoAmp) * (1 - exp(-dt * 2));
+    const ax = min(1.8, W * .75), ay = min(.6, H * .24);
+    const tx = autoAmp * ax * sin(t * 0.45) + (look.active ? look.x * min(W * .45, 2.4) : 0);
+    const ty = autoAmp * ay * sin(t * 0.7 + 0.4) + (look.active ? look.y * H * .32 : 0);
+    const f = 1 - exp(-dt * (look.active ? 6 : 3));
+    eye[0] += (tx - eye[0]) * f;
+    eye[1] += (ty - eye[1]) * f;
+    eye[2] = D + 0.5 * cos(t * 0.4);
+
+    rippleAmp *= exp(-dt * 2.1);
+
+    // Smooth acceleration and decay, independent of the resetting ripple effect.
+    // Integrate angles monotonically, including successive rapid activations.
+    spinEnergy *= exp(-dt * 1.35);
+    spinVelocity += (spinEnergy - spinVelocity) * (1 - exp(-dt * 9));
+    const ambientSpin = reduceMotion.matches ? 0 : 1;
+    const extraSpin = spinVelocity * (reduceMotion.matches ? .65 : 1);
+    ringY += dt * (.65 * ambientSpin + 1.80 * extraSpin);
+    ringX += dt * (.35 * ambientSpin + .65 * extraSpin);
+    coreX -= dt * (.85 * ambientSpin + 2.10 * extraSpin);
+    coreZ += dt * (.55 * ambientSpin + .80 * extraSpin);
+
+    // Explicit interaction has its own clock even when ambient motion is disabled.
+    const st = (performance.now() - pulseAt) / 1000;
+    const shock = pulseAt >= 0 && st >= 0 && st < (reduceMotion.matches ? 1.5 : 5.0);
+    const cam = windowCamera(eye);
+    const {s, yc} = layout;
+
+    gl.clearColor(0.015, 0.016, 0.022, 1);
+    gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+    gl.enable(gl.DEPTH_TEST);
+    gl.depthMask(true);
+    gl.disable(gl.BLEND);
+
+    // 1. Studio Chamber
+    const R = progs.room;
+    gl.useProgram(R.p);
+    gl.uniformMatrix4fv(R.u.model, false, I);
+    gl.uniformMatrix4fv(R.u.camera, false, cam);
+    gl.uniform3fv(R.u.eye, eye);
+    gl.uniform1f(R.u.time, t);
+    gl.uniform1f(R.u.shockR, shock ? st * 14 : -99);
+    gl.uniform1f(R.u.shockA, shock ? exp(-st * (reduceMotion.matches ? 2.4 : 0.9)) : 0);
+    gl.bindVertexArray(roomVao.vao);
+    gl.drawArrays(gl.TRIANGLES, 0, roomVao.count);
+
+    // 2. Liquid Chrome 4-0-4 & Mercury Droplets
+    const P = progs.mesh;
+    gl.useProgram(P.p);
+    gl.uniformMatrix4fv(P.u.camera, false, cam);
+    gl.uniform3fv(P.u.eye, eye);
+    gl.uniform1f(P.u.time, t);
+    gl.uniform1f(P.u.ripple, rippleAmp);
+
+    const drawMesh = (vao, model) => {
+      gl.uniformMatrix4fv(P.u.model, false, model);
+      gl.bindVertexArray(vao.vao);
+      gl.drawArrays(gl.TRIANGLES, 0, vao.count);
+    };
+
+    const base = comp(T(0, yc, -Z_DEPTH), Sc(s));
+
+    // Flanking Liquid Chrome '4's
+    drawMesh(vaos.four, comp(base, T(-2.65, 0.06 * sin(t * 0.9), 0.35), rotY(0.14 + 0.06 * sin(t * 0.55))));
+    drawMesh(vaos.four, comp(base, T(2.65, -0.06 * sin(t * 0.9), -0.35), rotY(-0.14 - 0.06 * sin(t * 0.55))));
+
+    // Center '0': Morphing Liquid-Mercury Portal with counter-rotating iridescent inner rings + core
+    drawMesh(vaos.torus0, comp(base, rotY(0.22 * sin(t * 0.5)), rotX(0.10 * cos(t * 0.6))));
+    drawMesh(vaos.innerRing, comp(base, rotY(ringY), rotX(ringX)));
+    drawMesh(vaos.coreRing, comp(base, rotX(coreX), rotZ(coreZ)));
+    drawMesh(vaos.droplet, comp(base, T(0, 0.06 * sin(t * 1.4), 0), Sc(1.6 + rippleAmp * 0.45)));
+
+    // Floating Mercury Droplets & Iridescent Orbs
+    for (const d of droplets) {
+      const m = comp(
+        T(d.x * (W / 5.3), d.y + 0.16 * sin(t * 0.9 + d.ph), d.z),
+        rotY(t * 0.5 + d.ph),
+        Sc(d.sc * (1 + rippleAmp * 0.15))
+      );
+      drawMesh(d.orb ? vaos.orb : vaos.droplet, m);
+    }
+
+    gl.bindVertexArray(null);
+  }
+
+  // ---------- 30 fps scheduler ----------
+  let raf = 0, last = 0, simTime = 1.4, running = false, visible = true, frameNo = 0;
+  function tick(now) {
+    raf = requestAnimationFrame(tick);
+    if (now - last < 1000 / FPS - 2) return;
+    const dt = last ? min((now - last) / 1000, .1) : 1 / FPS;
+    last = now;
+    if (!reduceMotion.matches) simTime += dt;
+    draw(simTime, dt);
+
+  }
+  function start() { if (!running && visible && !document.hidden && !gl.isContextLost()) { running = true; last = 0; raf = requestAnimationFrame(tick); } }
+  function stop() { running = false; cancelAnimationFrame(raf); raf = 0; }
+  document.addEventListener('visibilitychange', () => document.hidden ? stop() : start());
+  if ('IntersectionObserver' in window) new IntersectionObserver(es => { visible = es[0].isIntersecting; visible ? start() : stop(); }).observe(frame);
+  canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); stop(); });
+  canvas.addEventListener('webglcontextrestored', () => { init(); relayout(); start(); });
+
+  try { init(); } catch (err) { console.error(err); frame.classList.add('nogl'); return; }
+  new ResizeObserver(relayout).observe(frame);
+  relayout();
+  document.fonts?.ready.then(relayout);
+  if (!reduceMotion.matches) rippleAmp = 0.75;
+  start();
+})();
+</script>
+</body>
+</html>
