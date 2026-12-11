@@ -1,4 +1,4 @@
-﻿# 404 Reimagined - MTSK Studio
+# 404 Reimagined - MTSK Studio
 
 A collection of three interactive, standalone 404 error experiences. Explore the live gallery, then open any experience below.
 
