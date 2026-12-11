@@ -10,8 +10,8 @@ A collection of three interactive, standalone 404 error experiences. Explore the
 | # | 404 Experience | Live Demo |
 | --- | --- | --- |
 | 01 / 03 | [Acid](404-acid.html) | [Open Acid](https://mtsk-studio.github.io/404/404-acid.html) |
-| 02 / 03 | [Beach](404-beach.html) | [Open Beach](https://mtsk-studio.github.io/404/404-beach.html) |
-| 03 / 03 | [Bent Reality](404-bent-reality.html) | [Open Bent Reality](https://mtsk-studio.github.io/404/404-bent-reality.html) |
+| 02 / 03 | [Bent Reality](404-bent-reality.html) | [Open Bent Reality](https://mtsk-studio.github.io/404/404-bent-reality.html) |
+| 03 / 03 | [Beach](404-beach.html) | [Open Beach](https://mtsk-studio.github.io/404/404-beach.html) |
 
 ## Universal AI Prompt
 
