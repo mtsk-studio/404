@@ -2,9 +2,6 @@
 
 A collection of four interactive, standalone 404 error experiences. Explore the live gallery, then open any experience below.
 
-**Live gallery:** https://mtsk-studio.github.io/404/
-**GitHub repository:** https://github.com/mtsk-studio/404
-
 ## The collection
 
 | # | 404 Experience | Live Demo |
