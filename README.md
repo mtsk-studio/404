@@ -1,15 +1,16 @@
 # 404 Reimagined - MTSK Studio
 
-A collection of four interactive, standalone 404 error experiences. Explore the live gallery, then open any experience below.
+A collection of five interactive, standalone 404 error experiences. Explore the live gallery, then open any experience below.
 
 ## The collection
 
 | # | 404 Experience | Live Demo |
 | --- | --- | --- |
-| 01 / 04 | [Acid](404-acid.html) | [Open Acid](https://mtsk-studio.github.io/404/404-acid.html) |
-| 02 / 04 | [Bent Reality](404-bent-reality.html) | [Open Bent Reality](https://mtsk-studio.github.io/404/404-bent-reality.html) |
-| 03 / 04 | [Beach](404-beach.html) | [Open Beach](https://mtsk-studio.github.io/404/404-beach.html) |
-| 04 / 04 | [Neon Void](404-neon-void.html) | [Open Neon Void](https://mtsk-studio.github.io/404/404-neon-void.html) |
+| 01 / 05 | [Acid](404-acid.html) | [Open Acid](https://mtsk-studio.github.io/404/404-acid.html) |
+| 02 / 05 | [Bent Reality](404-bent-reality.html) | [Open Bent Reality](https://mtsk-studio.github.io/404/404-bent-reality.html) |
+| 03 / 05 | [Beach](404-beach.html) | [Open Beach](https://mtsk-studio.github.io/404/404-beach.html) |
+| 04 / 05 | [Neon Void](404-neon-void.html) | [Open Neon Void](https://mtsk-studio.github.io/404/404-neon-void.html) |
+| 05 / 05 | [Prism](404-prism.html) | [Open Prism](https://mtsk-studio.github.io/404/404-prism.html) |
 
 ## Universal AI Prompt
 
