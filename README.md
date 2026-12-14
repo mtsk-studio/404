@@ -4,8 +4,6 @@
   <img src="https://raw.githubusercontent.com/mtsk-studio/mtsk-studio/main/assets/404-cover-animated-v3.webp" width="100%" alt="404 — Not Found, Reimagined. Animated Neon Void sculpture with a rotating gyroscope.">
 </a>
 
-[Explore the live gallery](https://mtsk-studio.github.io/404/) or choose one of the six standalone HTML pages below. Select a title to view its source or open the demo to try it.
-
 ## The collection
 
 | # | 404 Experience | Live Demo |
