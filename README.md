@@ -20,7 +20,7 @@
 
 **Mercury** responds to your cursor or touch. Drag through the digits, double-click or double-tap to scatter them into droplets, then touch the pool to make ripples.
 
-To run Mercury locally, keep [assets/mercury/](assets/mercury/) alongside [404Mercury.html](404Mercury.html) and open the HTML file in a browser.
+To run Mercury offline, open [404Mercury.html](404Mercury.html) on GitHub, select **Download raw file**, then open the saved file in your browser. The single HTML file includes the 3D geometry, textures, scripts and fallback images.
 
 ## Universal AI Prompt
 
