@@ -18,10 +18,6 @@
 | 6 | [Singularity](404-singularity.html) | [Open Singularity](https://mtsk-studio.github.io/404/404-singularity.html) |
 | 7 | [Mercury](404Mercury.html) | [Open Mercury](https://mtsk-studio.github.io/404/404Mercury.html) |
 
-**Mercury** responds to your cursor or touch. Drag through the digits, double-click or double-tap to scatter them into droplets, then touch the pool to make ripples.
-
-To run Mercury offline, open [404Mercury.html](404Mercury.html) on GitHub, select **Download raw file**, then open the saved file in your browser. The single HTML file includes the 3D geometry, textures, scripts and fallback images.
-
 ## Universal AI Prompt
 
 Copy the prompt into a coding assistant. Describe your idea in the first line, or leave it blank for help choosing a direction.
@@ -32,7 +28,8 @@ Site, visual style, home URL and constraints (optional) —
 
 Build an original, interactive 404 error page around my idea. Work as
 a creative developer, motion designer and real-time graphics engineer.
-Deliver a working 404.html that I can open directly in a browser.
+Deliver one self-contained 404.html that opens directly in a browser
+and works offline.
 
 1. Start with my idea
 
@@ -47,8 +44,8 @@ Ask me to pick one or suggest my own, then wait for my answer.
 Repository — https://github.com/mtsk-studio/404
 Gallery — https://mtsk-studio.github.io/404/
 
-When you have access, discover the current pages from the gallery and
-repository. Review the collection, then study the source and live behavior
+When you have access, follow the links in the README table to find the
+current pages. Review the collection, then study the source and behavior
 of the two examples most relevant to my idea. Look at how the digits read
 at rest, how input changes the scene and how the scene settles afterward.
 
@@ -76,6 +73,9 @@ unless a decision genuinely needs my input.
   For example, dragging a digit carved from ice might tilt it, send a
   ripple across its reflection and leave it bobbing as it settles.
   Adapt the principle to my idea. Do not default to the ice example.
+- Make the response follow the visitor's input in real time. A slow drag,
+  a quick swipe and a release should produce visibly different results
+  where appropriate. Do not substitute a prerecorded animation for input.
 - For physics, give objects coherent mass, constraints and collisions.
   Use elapsed time, bounded simulation steps and damping. Handle release
   outside the scene, interrupted touches and rapid repeated input.
@@ -96,21 +96,30 @@ unless a decision genuinely needs my input.
 - Respect prefers-reduced-motion with a composed still or gentle response.
   Provide a useful fallback for unavailable WebGL or a lost context.
 - Use the simplest technique that delivers the intended effect, whether
-  CSS, SVG, Canvas or WebGL. Embed the CSS, JavaScript and assets in one
-  HTML file. Avoid network requests, build steps and runtime dependencies
-  unless I explicitly request them. The page must work at nested URLs.
+  CSS, SVG, Canvas or WebGL. Inline the styles, scripts and every required
+  resource, including fonts, textures, models, shaders and fallback images.
+  The finished file must run without a server, CDN, asset folder or build
+  step unless I explicitly request a different setup.
 - Pause rendering when hidden, reset timing on resume and cap pixel
   density. Reduce expensive effects first on slow devices. Preserve the
   legibility of the digits and responsiveness of the main action.
 
 5. Test, refine and deliver
 
-Render the page if you have browser tools. Inspect the opening frame,
-peak interaction and resting state at 360 x 800, 844 x 390 and 1440 x 900.
-Check for clipping, low contrast, obscured navigation and visual clutter.
-Try repeated actions, touch cancellation, keyboard navigation, resize,
-reduced motion and disabled JavaScript. Check the home destination,
-console errors and frame pacing. Fix issues and repeat affected checks.
+If you have browser tools, test the exact file you will deliver.
+
+- Copy only 404.html into an empty folder. Disable networking, open the
+  file directly in a fresh browser session and confirm that the scene and
+  controls work without fetching any other files.
+- Inspect the first frame, peak interaction and recovery at 360 × 800,
+  844 × 390 and 1440 × 900. Repeat the action before the scene settles.
+  Look for clipped effects, leftover outlines, sudden background changes
+  and jumps in lighting or reflections when the pointer leaves.
+- Test touch cancellation, keyboard focus, resize, reduced motion and
+  disabled JavaScript. Serve the page at a nested missing URL and verify
+  that the home link still reaches its intended destination.
+- Check console errors and frame pacing. Fix issues, then repeat the
+  affected tests on the final file.
 
 Review the result against my original idea. If swapping the background
 and colors would make it fit any theme, strengthen the connection between
