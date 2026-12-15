@@ -60,7 +60,7 @@
   <span class="number">
     <span class="number-fallback" aria-hidden="true">404</span>
     <mercury-card text="404" finish="silver" mode="text" layout="horizontal"
-      align="left" padding="3" box="no" trigger="tap"></mercury-card>
+      align="left" padding="3" box="no" trigger="double"></mercury-card>
   </span>
   <span class="reimagined">Reimagined</span></h1></div><div class="hero-side"><a class="github" aria-label="View GitHub repository" title="GitHub repository" href="https://github.com/mtsk-studio/404"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-4.3 1.3-4.3-2.3-6-2.8m12 5v-3.4a3 3 0 0 0-.8-2.3c2.7-.3 5.5-1.3 5.5-6A4.7 4.7 0 0 0 18.4 6a4.3 4.3 0 0 0-.1-3.3S17.3 2.4 15 4a13 13 0 0 0-6 0C6.7 2.4 5.7 2.7 5.7 2.7A4.3 4.3 0 0 0 5.6 6a4.7 4.7 0 0 0-1.3 3.5c0 4.7 2.8 5.7 5.5 6A3 3 0 0 0 9 17.8V21"/></svg></a><p class="intro">A collection of immersive 404 error pages reimagined in 3D and made interactive.</p></div></section>
 <section id="collection" aria-labelledby="collection-title"><div class="section-head"><h2 id="collection-title">The collection</h2><span>06 EXPERIENCES</span></div><div class="gallery">
@@ -78,14 +78,14 @@
   mercury.addEventListener('mercury-ready', () => {
     const frame = mercury.querySelector('iframe');
     const canvas = frame.contentDocument.querySelector('canvas');
-    frame.title = 'Interactive 404. Tap or press Enter to scatter the silver.';
+    frame.title = 'Interactive 404. Tap for a ripple. Double-tap or press Enter to scatter the silver.';
     canvas.setAttribute('aria-label', frame.title);
     number.classList.add('live');
     canvas.addEventListener('webglcontextlost', () => number.classList.remove('live'));
     canvas.addEventListener('webglcontextrestored', () => number.classList.add('live'));
   });
 </script>
-<script defer src="https://cdn.jsdelivr.net/gh/mtsk-studio/profile-cards@306ebf80a7707d08c04fb305e32715c8ef653f88/mercury.js"
-  integrity="sha384-Zl0TrI913t76S1hriU7xbE+x46XqHxPHwp4W4EoN1PgpwqO3bi4x4z8eLRBIuGY7" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/gh/mtsk-studio/profile-cards@e82e60ba3d6d520f0cf92010e5e46b774715adf2/mercury.js"
+  integrity="sha384-0dzPZi647luh8a+wWZGVvkaUSlH7hADPFsN401cJtzoTu87P+yhHkTZPlU3nCcbc" crossorigin="anonymous"></script>
 </body>
 </html>
