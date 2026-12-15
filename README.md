@@ -6,6 +6,8 @@
 
 ## The collection
 
+[Explore all seven interactive 404 pages](https://mtsk-studio.github.io/404/) on desktop or mobile.
+
 | # | 404 Experience | Live Demo |
 | --- | --- | --- |
 | 1 | [Acid](404-acid.html) | [Open Acid](https://mtsk-studio.github.io/404/404-acid.html) |
@@ -14,6 +16,11 @@
 | 4 | [Neon Void](404-neon-void.html) | [Open Neon Void](https://mtsk-studio.github.io/404/404-neon-void.html) |
 | 5 | [Prism](404-prism.html) | [Open Prism](https://mtsk-studio.github.io/404/404-prism.html) |
 | 6 | [Singularity](404-singularity.html) | [Open Singularity](https://mtsk-studio.github.io/404/404-singularity.html) |
+| 7 | [Mercury](404Mercury.html) | [Open Mercury](https://mtsk-studio.github.io/404/404Mercury.html) |
+
+**Mercury** responds to your cursor or touch. Drag through the digits, double-click or double-tap to scatter them into droplets, then touch the pool to make ripples.
+
+To run Mercury locally, keep [assets/mercury/](assets/mercury/) alongside [404Mercury.html](404Mercury.html) and open the HTML file in a browser.
 
 ## Universal AI Prompt
 
